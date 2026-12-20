@@ -1,0 +1,1890 @@
+{
+  "app": "PokerTrackerDesktop",
+  "version": 3,
+  "exportedAt": "2026-12-20T01:49:20.245Z",
+  "players": {
+    "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": {
+      "id": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+      "name": "Phil"
+    },
+    "68e75430-ce08-43a6-8369-59a9655718e8": {
+      "id": "68e75430-ce08-43a6-8369-59a9655718e8",
+      "name": "Daniel"
+    },
+    "f3c51a3d-73be-4899-b345-caf2206d36d7": {
+      "id": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+      "name": "Doyle"
+    }
+  },
+  "sessions": {
+    "a518b49f-1f93-4f98-9330-3ef1188b39ee": {
+      "id": "a518b49f-1f93-4f98-9330-3ef1188b39ee",
+      "title": "Testgame123",
+      "sb": 5,
+      "bb": 10,
+      "ante": 0,
+      "status": "completed",
+      "createdAt": 1797731093845,
+      "updatedAt": 1797731341138,
+      "startedAt": 1797731093845,
+      "endedAt": 1797731341138,
+      "dealerSeat": 2,
+      "gameMode": "Seven Card Stud (Stud)",
+      "rotationIndex": 0,
+      "orbitMode": "single",
+      "orbitHandCount": 0,
+      "uiState": {
+        "resizerXPct": 27,
+        "resizerYHeight": 200,
+        "resizerProtocolHeight": 180
+      },
+      "seats": [
+        {
+          "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+          "name": "Daniel",
+          "seat": 1,
+          "initialStack": 1000
+        },
+        {
+          "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+          "name": "Phil",
+          "seat": 2,
+          "initialStack": 1000
+        },
+        {
+          "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+          "name": "Doyle",
+          "seat": 3,
+          "initialStack": 1000
+        }
+      ],
+      "adjustments": [],
+      "hands": [
+        {
+          "id": "8d7e76ab-a62d-4504-8e81-76762fd4c748",
+          "handNumber": 1,
+          "timestamp": 1797731097303,
+          "completedAt": 1797731115419,
+          "dealerSeat": 1,
+          "gameVariant": "NL Hold'em (NLH)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1000
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 1000
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 1000
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 40,
+              "paid": 35,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 140,
+              "paid": 140,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "amount": 70,
+              "street": "flop"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 230,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 110,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 110,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 10
+              },
+              "eligiblePlayers": [
+                "68e75430-ce08-43a6-8369-59a9655718e8"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+                  "amount": 230,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": 120,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": -110,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": -10
+          },
+          "logs": [
+            "Phil (SB) setzt 5",
+            "Doyle (BB) setzt 10",
+            "Daniel: Call 10",
+            "Phil: Raise auf 40",
+            "Doyle: Fold",
+            "Daniel: Call 30",
+            "--- FLOP ---",
+            "Phil: Raise auf 70",
+            "Daniel: Raise auf 140",
+            "Phil: Fold",
+            "↩ Uncalled Bet (70) zurück an Daniel",
+            "🏆 Daniel gewinnt 230 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "e7de128e-caf6-4fef-b27f-cc8d26293ac0",
+          "handNumber": 2,
+          "timestamp": 1797731116797,
+          "completedAt": 1797731129531,
+          "dealerSeat": 2,
+          "gameVariant": "NL Hold'em (NLH)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1120
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 890
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 990
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 40,
+              "paid": 35,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "amount": 70,
+              "street": "flop"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 80,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 40,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 40
+              },
+              "eligiblePlayers": [
+                "f3c51a3d-73be-4899-b345-caf2206d36d7"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+                  "amount": 80,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": -40,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 0,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": 40
+          },
+          "logs": [
+            "Doyle (SB) setzt 5",
+            "Daniel (BB) setzt 10",
+            "Phil: Fold",
+            "Doyle: Raise auf 40",
+            "Daniel: Call 30",
+            "--- FLOP ---",
+            "Doyle: Raise auf 70",
+            "Daniel: Fold",
+            "↩ Uncalled Bet (70) zurück an Doyle",
+            "🏆 Doyle gewinnt 80 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "bf1d1ed6-2dbc-4480-b285-c339bc6c1c15",
+          "handNumber": 3,
+          "timestamp": 1797731131438,
+          "completedAt": 1797731138861,
+          "dealerSeat": 3,
+          "gameVariant": "NL Hold'em (NLH)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1080
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 890
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 1030
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 40,
+              "paid": 35,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "amount": 30,
+              "street": "preflop"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 20,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 10,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 10
+              },
+              "eligiblePlayers": [
+                "68e75430-ce08-43a6-8369-59a9655718e8"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+                  "amount": 20,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": 10,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": -10,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": 0
+          },
+          "logs": [
+            "Daniel (SB) setzt 5",
+            "Phil (BB) setzt 10",
+            "Doyle: Fold",
+            "Daniel: Raise auf 40",
+            "Phil: Fold",
+            "↩ Uncalled Bet (30) zurück an Daniel",
+            "🏆 Daniel gewinnt 20 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "b802c6cd-7fb7-4dbb-a433-aa0b25bf468e",
+          "handNumber": 4,
+          "timestamp": 1797731142395,
+          "completedAt": 1797731171654,
+          "dealerSeat": 1,
+          "gameVariant": "NL Hold'em (NLH)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1090
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 880
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 1030
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 40,
+              "paid": 40,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 105,
+              "paid": 95,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 65,
+              "paid": 65,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 266,
+              "paid": 266,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 266,
+              "paid": 266,
+              "isAllIn": false
+            },
+            {
+              "street": "river",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "river",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 649,
+              "paid": 649,
+              "isAllIn": true
+            },
+            {
+              "street": "river",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "amount": 649,
+              "street": "river"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 887,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 441,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 5,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 441
+              },
+              "eligiblePlayers": [
+                "68e75430-ce08-43a6-8369-59a9655718e8"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+                  "amount": 887,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": 446,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": -5,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": -441
+          },
+          "logs": [
+            "Phil (SB) setzt 5",
+            "Doyle (BB) setzt 10",
+            "Daniel: Raise auf 40",
+            "Phil: Fold",
+            "Doyle: Raise auf 105",
+            "Daniel: Call 65",
+            "--- FLOP ---",
+            "Doyle: Raise auf 70",
+            "Daniel: Call 70",
+            "--- TURN ---",
+            "Doyle: Raise auf 266",
+            "Daniel: Call 266",
+            "--- RIVER ---",
+            "Doyle: Check",
+            "Daniel: Raise auf 649 (All-In)",
+            "Doyle: Fold",
+            "↩ Uncalled Bet (649) zurück an Daniel",
+            "🏆 Daniel gewinnt 887 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "a145f830-7b4c-4fe8-95b5-93f7355ab8ea",
+          "handNumber": 5,
+          "timestamp": 1797731179383,
+          "completedAt": 1797731209704,
+          "dealerSeat": 2,
+          "gameVariant": "Pot-Limit Omaha (PLO)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1536
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 875
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 589
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 30,
+              "paid": 25,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 20,
+              "paid": 20,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 60,
+              "paid": 60,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "amount": 60,
+              "street": "flop"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 60,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 30,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 30
+              },
+              "eligiblePlayers": [
+                "f3c51a3d-73be-4899-b345-caf2206d36d7"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+                  "amount": 60,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": -30,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 0,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": 30
+          },
+          "logs": [
+            "Doyle (SB) setzt 5",
+            "Daniel (BB) setzt 10",
+            "Phil: Fold",
+            "Doyle: Raise auf 30",
+            "Daniel: Call 20",
+            "--- FLOP ---",
+            "Doyle: Raise auf 60",
+            "Daniel: Fold",
+            "↩ Uncalled Bet (60) zurück an Doyle",
+            "🏆 Doyle gewinnt 60 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "f6b539ba-ccfc-41c1-b882-c83af1a72a85",
+          "handNumber": 6,
+          "timestamp": 1797731211314,
+          "completedAt": 1797731236152,
+          "dealerSeat": 3,
+          "gameVariant": "Pot-Limit Omaha (PLO)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1506
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 875
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 619
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 35,
+              "paid": 35,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 115,
+              "paid": 110,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "call",
+              "amount": 80,
+              "paid": 80,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 285,
+              "paid": 285,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "amount": 285,
+              "street": "turn"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 380,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 185,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 10,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 185
+              },
+              "eligiblePlayers": [
+                "f3c51a3d-73be-4899-b345-caf2206d36d7"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+                  "amount": 380,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": -185,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": -10,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": 195
+          },
+          "logs": [
+            "Daniel (SB) setzt 5",
+            "Phil (BB) setzt 10",
+            "Doyle: Raise auf 35",
+            "Daniel: Raise auf 115",
+            "Phil: Fold",
+            "Doyle: Call 80",
+            "--- FLOP ---",
+            "Daniel: Check",
+            "Doyle: Raise auf 70",
+            "Daniel: Call 70",
+            "--- TURN ---",
+            "Daniel: Check",
+            "Doyle: Raise auf 285",
+            "Daniel: Fold",
+            "↩ Uncalled Bet (285) zurück an Doyle",
+            "🏆 Doyle gewinnt 380 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "50fa37a0-8197-4715-b70f-c8d72b9ff85f",
+          "handNumber": 7,
+          "timestamp": 1797731238887,
+          "completedAt": 1797731259608,
+          "dealerSeat": 1,
+          "gameVariant": "Pot-Limit Omaha (PLO)",
+          "mode": "standard",
+          "ante": 0,
+          "bringInSeat": null,
+          "smallBet": null,
+          "bigBet": null,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "preflop",
+            "flop",
+            "turn",
+            "river"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1321
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 865
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 814
+            }
+          ],
+          "actions": [
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "blind",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "blind",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 30,
+              "paid": 25,
+              "isAllIn": false
+            },
+            {
+              "street": "preflop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "call",
+              "amount": 20,
+              "paid": 20,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 40,
+              "paid": 40,
+              "isAllIn": false
+            },
+            {
+              "street": "flop",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "call",
+              "amount": 40,
+              "paid": 40,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "turn",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "call",
+              "amount": 70,
+              "paid": 70,
+              "isAllIn": false
+            },
+            {
+              "street": "river",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "river",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 280,
+              "contributions": {
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 140,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 140
+              },
+              "eligiblePlayers": [
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+                "f3c51a3d-73be-4899-b345-caf2206d36d7"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+                  "amount": 140,
+                  "share": "whole/split"
+                },
+                {
+                  "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+                  "amount": 140,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": {
+            "players": [
+              "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "f3c51a3d-73be-4899-b345-caf2206d36d7"
+            ],
+            "revealed": false,
+            "cards": null,
+            "evaluations": null
+          },
+          "showdownWinners": [
+            [
+              "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "f3c51a3d-73be-4899-b345-caf2206d36d7"
+            ]
+          ],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": 0,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 0,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": 0
+          },
+          "logs": [
+            "Phil (SB) setzt 5",
+            "Doyle (BB) setzt 10",
+            "Daniel: Fold",
+            "Phil: Raise auf 30",
+            "Doyle: Call 20",
+            "--- FLOP ---",
+            "Phil: Raise auf 40",
+            "Doyle: Call 40",
+            "--- TURN ---",
+            "Phil: Raise auf 70",
+            "Doyle: Call 70",
+            "--- RIVER ---",
+            "Phil: Check",
+            "Doyle: Check",
+            "--- Showdown ---",
+            "🏆 Phil gewinnt 140 aus Main Pot",
+            "🏆 Doyle gewinnt 140 aus Main Pot"
+          ]
+        },
+        {
+          "id": "3fbc2cf4-c037-4382-a413-7a13e4faf34b",
+          "handNumber": 8,
+          "timestamp": 1797731282327,
+          "completedAt": 1797731302523,
+          "dealerSeat": 2,
+          "gameVariant": "Seven Card Stud (Stud)",
+          "mode": "stud",
+          "ante": 5,
+          "bringInSeat": 2,
+          "smallBet": 30,
+          "bigBet": 60,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "3rd",
+            "4th",
+            "5th",
+            "6th",
+            "7th"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1321
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 865
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 814
+            }
+          ],
+          "actions": [
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "call",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "type": "set_lead",
+              "seat": 3,
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "5th",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "5th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "6th",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "6th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "7th",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 60,
+              "paid": 60,
+              "isAllIn": false
+            },
+            {
+              "street": "7th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "amount": 60,
+              "street": "7th"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 145,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 65,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 15,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 65
+              },
+              "eligiblePlayers": [
+                "f3c51a3d-73be-4899-b345-caf2206d36d7"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+                  "amount": 145,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": -65,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": -15,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": 80
+          },
+          "logs": [
+            "Phil setzt Ante 5",
+            "Doyle setzt Ante 5",
+            "Daniel setzt Ante 5",
+            "Phil (BI): Bring-In 10",
+            "Doyle: Complete auf 30",
+            "Daniel: Call 30",
+            "Phil: Fold",
+            "--- 4TH ---",
+            "Doyle: Bet 30",
+            "Daniel: Call 30",
+            "--- 5TH ---",
+            "Doyle: Check",
+            "Daniel: Check",
+            "--- 6TH ---",
+            "Doyle: Check",
+            "Daniel: Check",
+            "--- 7TH ---",
+            "Doyle: Bet 60",
+            "Daniel: Fold",
+            "↩ Uncalled Bet (60) zurück an Doyle",
+            "🏆 Doyle gewinnt 145 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "aa332251-518f-40c8-898f-7efcef7fbed7",
+          "handNumber": 9,
+          "timestamp": 1797731303968,
+          "completedAt": 1797731315569,
+          "dealerSeat": 3,
+          "gameVariant": "Seven Card Stud (Stud)",
+          "mode": "stud",
+          "ante": 5,
+          "bringInSeat": 1,
+          "smallBet": 30,
+          "bigBet": 60,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "3rd",
+            "4th",
+            "5th",
+            "6th",
+            "7th"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1256
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 850
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 894
+            }
+          ],
+          "actions": [
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 60,
+              "paid": 60,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "type": "set_lead",
+              "seat": 2,
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "5th",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "5th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "6th",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 60,
+              "paid": 60,
+              "isAllIn": false
+            },
+            {
+              "street": "6th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "amount": 60,
+              "street": "6th"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 195,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 95,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 95,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 5
+              },
+              "eligiblePlayers": [
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+                  "amount": 195,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": -95,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 100,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": -5
+          },
+          "logs": [
+            "Doyle setzt Ante 5",
+            "Daniel setzt Ante 5",
+            "Phil setzt Ante 5",
+            "Daniel: Complete auf 30",
+            "Phil: Raise auf 60",
+            "Doyle: Fold",
+            "Daniel: Call 30",
+            "--- 4TH ---",
+            "Phil: Bet 30",
+            "Daniel: Call 30",
+            "--- 5TH ---",
+            "Phil: Check",
+            "Daniel: Check",
+            "--- 6TH ---",
+            "Phil: Bet 60",
+            "Daniel: Fold",
+            "↩ Uncalled Bet (60) zurück an Phil",
+            "🏆 Phil gewinnt 195 (alle anderen haben gefoldet)"
+          ]
+        },
+        {
+          "id": "98f636d7-e324-486e-9986-b558683d9c2c",
+          "handNumber": 10,
+          "timestamp": 1797731325209,
+          "completedAt": 1797731336360,
+          "dealerSeat": 1,
+          "gameVariant": "Seven Card Stud (Stud)",
+          "mode": "stud",
+          "ante": 5,
+          "bringInSeat": 2,
+          "smallBet": 30,
+          "bigBet": 60,
+          "countAnteInMaxRaise": false,
+          "streets": [
+            "3rd",
+            "4th",
+            "5th",
+            "6th",
+            "7th"
+          ],
+          "startSeats": [
+            {
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "name": "Daniel",
+              "seat": 1,
+              "stack": 1161
+            },
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "name": "Phil",
+              "seat": 2,
+              "stack": 950
+            },
+            {
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "name": "Doyle",
+              "seat": 3,
+              "stack": 889
+            }
+          ],
+          "actions": [
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "ante",
+              "amount": 5,
+              "paid": 5,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "call",
+              "amount": 10,
+              "paid": 10,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "raise",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "raise",
+              "amount": 60,
+              "paid": 60,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 90,
+              "paid": 80,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "f3c51a3d-73be-4899-b345-caf2206d36d7",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "3rd",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "call",
+              "amount": 30,
+              "paid": 30,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "4th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "check",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            },
+            {
+              "street": "5th",
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "type": "raise",
+              "amount": 60,
+              "paid": 60,
+              "isAllIn": false
+            },
+            {
+              "street": "5th",
+              "playerId": "68e75430-ce08-43a6-8369-59a9655718e8",
+              "type": "fold",
+              "amount": 0,
+              "paid": 0,
+              "isAllIn": false
+            }
+          ],
+          "uncalledReturns": [
+            {
+              "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+              "amount": 60,
+              "street": "5th"
+            }
+          ],
+          "pots": [
+            {
+              "potIndex": 0,
+              "type": "main",
+              "amount": 225,
+              "contributions": {
+                "68e75430-ce08-43a6-8369-59a9655718e8": 95,
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 95,
+                "f3c51a3d-73be-4899-b345-caf2206d36d7": 35
+              },
+              "eligiblePlayers": [
+                "77adcbe7-1178-4ba7-b33f-ca882cb44ad8"
+              ],
+              "rake": 0,
+              "awards": [
+                {
+                  "playerId": "77adcbe7-1178-4ba7-b33f-ca882cb44ad8",
+                  "amount": 225,
+                  "share": "whole/split"
+                }
+              ]
+            }
+          ],
+          "showdown": null,
+          "showdownWinners": [],
+          "deltas": {
+            "68e75430-ce08-43a6-8369-59a9655718e8": -95,
+            "77adcbe7-1178-4ba7-b33f-ca882cb44ad8": 130,
+            "f3c51a3d-73be-4899-b345-caf2206d36d7": -35
+          },
+          "logs": [
+            "Daniel setzt Ante 5",
+            "Phil setzt Ante 5",
+            "Doyle setzt Ante 5",
+            "Phil (BI): Bring-In 10",
+            "Doyle: Complete auf 30",
+            "Daniel: Raise auf 60",
+            "Phil: Raise auf 90",
+            "Doyle: Fold",
+            "Daniel: Call 30",
+            "--- 4TH ---",
+            "Phil: Check",
+            "Daniel: Check",
+            "--- 5TH ---",
+            "Phil: Bet 60",
+            "Daniel: Fold",
+            "↩ Uncalled Bet (60) zurück an Phil",
+            "🏆 Phil gewinnt 225 (alle anderen haben gefoldet)"
+          ]
+        }
+      ]
+    }
+  }
+}

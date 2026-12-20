@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Database Test</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 520px; margin: 3rem auto; padding: 0 1rem; }
+    input, button { font: inherit; padding: .65rem; }
+    input { width: 100%; box-sizing: border-box; margin: .4rem 0 1rem; }
+    button { cursor: pointer; margin-right: .4rem; }
+    #result { margin-top: 1.25rem; padding: 1rem; background: #8882; border-radius: 8px; }
+    small { color: #777; }
+    #load-poker-app { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>Number Database Test</h1>
+
+  <label for="number">Number to save</label>
+  <input id="number" type="number" step="any" placeholder="e.g. 42">
+
+  <button id="save">Save number</button>
+  <button id="load">Load latest number</button>
+
+  <div id="result">Ready.</div>
+
+  <button id="load-poker-app" onclick="window.location.href = 'poker-app.html'">Load Poker App</button>
+
+  <script>
+    // 1. Paste your Supabase project URL and publishable/anon key here.
+    // These are browser-visible credentials. Never use a service_role or secret key.
+    const SUPABASE_URL = "https://huhcwwwpmthqdiovopre.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_g9aegUEfboohGrtoWyrmiQ_tXRx935A";
+
+    const TABLE_URL = `${SUPABASE_URL}/rest/v1/numbers`;
+    const result = document.getElementById("result");
+
+    function headers(extra = {}) {
+      return {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        ...extra
+      };
+    }
+
+    async function saveNumber() {
+      const raw = document.getElementById("number").value;
+      if (raw === "") {
+        result.textContent = "Please enter a number.";
+        return;
+      }
+
+      const value = Number(raw);
+      if (!Number.isFinite(value)) {
+        result.textContent = "Please enter a valid number.";
+        return;
+      }
+
+      result.textContent = "Saving…";
+
+      try {
+        const response = await fetch(TABLE_URL, {
+          method: "POST",
+          headers: headers({ Prefer: "return=representation" }),
+          body: JSON.stringify({ value })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || JSON.stringify(data));
+
+        result.textContent = `Saved: ${data[0].value}`;
+      } catch (error) {
+        result.textContent = `Error: ${error.message}`;
+      }
+    }
+
+    async function loadNumber() {
+      result.textContent = "Loading…";
+
+      try {
+        const response = await fetch(
+          `${TABLE_URL}?select=value&order=id.desc&limit=1`,
+          { headers: headers() }
+        );
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || JSON.stringify(data));
+
+        result.textContent = data.length
+          ? `Latest number in database: ${data[0].value}`
+          : "The database is empty.";
+      } catch (error) {
+        result.textContent = `Error: ${error.message}`;
+      }
+    }
+
+    document.getElementById("save").addEventListener("click", saveNumber);
+    document.getElementById("load").addEventListener("click", loadNumber);
+  </script>
+</body>
+</html>

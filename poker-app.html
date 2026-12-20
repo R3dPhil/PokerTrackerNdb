@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poker Tracker Desktop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101914'/%3E%3Ctext x='32' y='56' font-size='72' text-anchor='middle' fill='%2386efac'%3E♠%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <span>♠ Poker Tracker</span>
+      <span class="brand-badge">DESKTOP</span>
+    </div>
+
+    <div id="header-session-meta" class="session-meta-bar hidden">
+      <strong id="table-session-title">-</strong>
+      <span id="table-session-blinds">Blinds: -</span>
+      <span id="table-hand-counter">Hand #1</span>
+      <span id="table-session-game" class="game-badge">NL Hold'em (NLH)</span>
+    </div>
+
+    <nav aria-label="Hauptnavigation">
+      <button type="button" id="nav-home" class="selected">Start / Sessions</button>
+      <button type="button" id="nav-table" class="hidden">Live-Tisch</button>
+      <button type="button" id="nav-stats">Auswertung</button>
+      <button type="button" id="nav-backup" class="btn-outline">Backup / Import</button>
+    </nav>
+  </header>
+
+  <div id="storage-warning" class="banner banner-danger hidden">
+    <span>Hinweis: Browser-Speicher (IndexedDB) ist eingeschränkt oder blockiert. Bitte regelmäßig als JSON-Datei
+      sichern.</span>
+  </div>
+
+  <div id="backup-warning" class="banner banner-warn hidden">
+    <span>Datensicherung: Seit mehr als 7 Tagen (oder noch nie) wurde kein Backup exportiert.</span>
+    <button type="button" id="btn-open-export-from-banner" class="btn-sm btn-outline">Jetzt sichern</button>
+  </div>
+
+  <main>
+    <!-- VIEW 1: START / SESSIONS -->
+    <section id="view-home">
+      <div class="home-split-layout" id="home-split-layout">
+        <div class="card home-card-left" id="home-card-new-session">
+          <div class="card-header">
+            <h3 class="home-title-main">Neue Session starten</h3>
+          </div>
+          <span class="collapsed-title-copy" aria-hidden="true">Neue Session starten</span>
+
+          <div class="home-card-body">
+            <div class="form-row">
+              <div class="field">
+                <label for="new-session-title">Session-Titel</label>
+                <input type="text" id="new-session-title" placeholder="z. B. Freitagabend Cashgame" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="new-session-sb">Small Blind</label>
+                <input type="number" id="new-session-sb" value="5" min="1" />
+              </div>
+              <div class="field">
+                <label for="new-session-bb">Big Blind</label>
+                <input type="number" id="new-session-bb" value="10" min="1" />
+              </div>
+              <div class="field">
+                <label for="new-session-buyin">Standard-Buy-In</label>
+                <input type="number" id="new-session-buyin" value="1000" min="1" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="new-player-name">Spieler hinzufügen</label>
+                <input type="text" id="new-player-name" list="known-players-list" placeholder="Name eingeben..." />
+                <datalist id="known-players-list"></datalist>
+              </div>
+              <div class="field" style="max-width:140px;">
+                <label for="new-player-stack">Start-Stack</label>
+                <input type="number" id="new-player-stack" placeholder="Buy-In" min="1" />
+              </div>
+              <div>
+                <button type="button" id="btn-add-seat-draft" class="btn-blue">+ Platz</button>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Platz</th>
+                  <th>Spieler</th>
+                  <th class="num">Stack</th>
+                  <th class="num">Aktion</th>
+                </tr>
+              </thead>
+              <tbody id="draft-seats-body"></tbody>
+            </table>
+
+            <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+              <button type="button" id="btn-start-session" class="btn-primary">Session starten</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-var-a-divider" role="group" aria-label="Kartengröße anpassen">
+          <button type="button" id="btn-toggle-new-session" class="home-ctrl-btn"
+            title="Neue Session starten einklappen / vergrößern" aria-expanded="true">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M8 2L4 6l4 4" />
+            </svg>
+          </button>
+          <button type="button" id="btn-toggle-saved-sessions" class="home-ctrl-btn"
+            title="Gespeicherte Sessions einklappen / vergrößern" aria-expanded="true">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M4 2l4 4-4 4" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="card home-card-right" id="home-card-sessions">
+          <div class="card-header">
+            <h3 class="home-title-main">Gespeicherte Sessions</h3>
+            <span id="session-count-label" class="home-session-count"
+              style="font-size:0.82rem;color:var(--text-muted);">0 Session(s)</span>
+          </div>
+          <span class="collapsed-title-copy" aria-hidden="true">Gespeicherte Sessions</span>
+
+          <div class="home-card-body">
+            <div class="home-card-body">
+              <table id="saved-sessions-table">
+                <thead>
+                  <tr>
+                    <th>Datum</th>
+                    <th>Titel</th>
+                    <th>Blinds</th>
+                    <th>Spieler</th>
+                    <th class="num">Hände</th>
+                    <th>Status</th>
+                    <th class="num">Aktionen</th>
+                    <th class="num sessions-expanded-col">Löschen</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-list-body"></tbody>
+              </table>
+            </div>
+            <tbody id="sessions-list-body"></tbody>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE-TISCH (2x2 RASTER + 2 RESIZER + KREUZ-BUTTON) -->
+    <section id="view-table" class="hidden">
+      <div class="table-workspace-2x2" id="table-workspace">
+        <!-- ZELLE 1 (Oben Links): OVALER POKERTISCH -->
+        <div id="poker-table" class="poker-table-oval cell-table">
+          <div class="center-cell">
+            <div class="broadcast-center-box">
+              <div class="street-stepper" id="street-stepper"></div>
+              <div class="table-pot-total" id="table-pot-total">Total Pot: 0</div>
+              <div style="margin-top:4px;">
+                <span id="table-main-pot" class="main-pot-pill">Main Pot: <strong>0</strong></span>
+              </div>
+            </div>
+
+            <div id="side-pots-box" class="side-pots-offset hidden">
+              <div class="side-pots-offset-title">Side Pots</div>
+              <div id="side-pots-list"></div>
+            </div>
+          </div>
+          <div class="top-stakes-ticker hidden" id="top-stakes-ticker" aria-label="Blinds und Ante"></div>
+          <!-- Rect (index 9): Spotlight unten mittig -->
+          <div class="hero-spotlight" id="hero-spotlight"></div>
+        </div>
+
+        <!-- VERTIKALER RESIZER -->
+        <div id="layout-resizer-x" class="layout-resizer resizer-x" role="separator" aria-label="Spaltenbreite anpassen"
+          aria-orientation="vertical" aria-valuemin="20" aria-valuemax="50" aria-valuenow="27" tabindex="0"
+          aria-valuetext="27 Prozent rechte Spalte" aria-disabled="true"></div>
+
+        <!-- ZELLE 2 (Oben Rechts): PROTOCOL & STANDINGS -->
+        <div class="cell-protocol">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header" style="margin-bottom:6px;padding-bottom:5px;">
+              <h4>Session-Bilanz (Live)</h4>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Spieler</th>
+                  <th class="num">Stack</th>
+                  <th class="num">Netto</th>
+                </tr>
+              </thead>
+              <tbody id="live-standings-body"></tbody>
+            </table>
+          </div>
+
+          <div id="layout-resizer-protocol" class="layout-resizer resizer-protocol" role="separator"
+            aria-label="Höhe der Session-Bilanz anpassen" aria-orientation="horizontal" aria-valuemin="95"
+            aria-valuemax="420" aria-valuenow="180" tabindex="0" aria-valuetext="180 Pixel Session-Bilanz"
+            aria-disabled="true"></div>
+
+          <div class="card protocol-log-card" style="margin-bottom:0;">
+            <div class="card-header" style="margin-bottom:6px;padding-bottom:5px;">
+              <h4>Hand-Protokoll</h4>
+            </div>
+            <div class="hand-log" id="current-hand-log"></div>
+          </div>
+        </div>
+
+        <!-- HORIZONTALER RESIZER -->
+        <div id="layout-resizer-y" class="layout-resizer resizer-y" role="separator"
+          aria-label="Höhe der Control-Panels anpassen" aria-orientation="horizontal" aria-valuemin="150"
+          aria-valuemax="320" aria-valuenow="200" tabindex="0" aria-valuetext="200 Pixel Control-Panels"
+          aria-disabled="true"></div>
+
+        <!-- RESIZE-BUTTON AUF DEM KREUZ DER RESIZER -->
+        <button type="button" id="btn-toggle-resizers" class="btn-layout-plus resizer-cross-btn" aria-pressed="false"
+          title="Layout-Resizer umschalten">
+          <svg width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="1.5" x2="6" y2="10.5" />
+            <line x1="1.5" y1="6" x2="10.5" y2="6" />
+          </svg>
+        </button>
+
+        <!-- ZELLE 3 (Unten Links): CALL ETC. (Control Deck) -->
+        <div class="control-deck-15x3 cell-controls-left">
+          <!-- ZWISCHEN DEN HÄNDEN -->
+          <div id="panel-between-hands" class="between-hands-deck">
+            <div id="btn-deal-hand" class="bh-deal-hero" role="button" tabindex="0">
+              <div class="bh-top-bar">
+                <div class="bh-status-group">
+                  <span class="bh-status-label" id="bh-orbit-mode-trigger" data-orbit-switch="true"
+                    title="Klicken zum Wechseln: Einfacher Orbit / Einfacher Orbit+1 / Doppelter Orbit">
+                    DEALER-ORBIT · <strong id="bh-orbit-mode-name">EINFACHER ORBIT</strong> (<span
+                      id="bh-orbit-counter">1/2</span>) ↻
+                  </span>
+                  <span class="bh-game-pill" id="bh-game-pill">NL Hold'em (NLH)</span>
+                </div>
+
+                <div class="bh-controls-stack" data-dealer-guard="true">
+                  <div class="bh-select-pill">
+                    <span class="bh-pill-tag">BTN</span>
+                    <select id="dealer-seat-select" aria-label="Dealer-Button Position"></select>
+                  </div>
+                  <div class="bh-select-pill bh-game-select-pill">
+                    <span class="bh-pill-tag bh-tag-game">GAME</span>
+                    <select id="game-variant-select" aria-label="Spielart auswählen"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bh-center-action">
+                <div class="bh-title">Neue Hand austeilen</div>
+                <div class="bh-subtitle">Blinds buchen & starten</div>
+                <div class="bh-space-row">
+                  <kbd class="bh-space-cap" title="Leertaste drücken">␣</kbd>
+                </div>
+              </div>
+
+              <div class="bh-segments" id="bh-segments-track"></div>
+            </div>
+          </div>
+
+          <!-- WÄHREND DER HAND -->
+          <div id="panel-active-hand" class="active-hand-deck hidden">
+            <!-- Fold, Call und Raise gleich hoch geclampt -->
+            <div class="control-actions">
+              <div class="actions-top">
+                <button type="button" id="btn-act-fold" class="btn-danger action-btn">Fold [F]</button>
+                <button type="button" id="btn-act-call" class="btn-blue action-btn">Call [C]</button>
+              </div>
+              <button type="button" id="btn-act-raise" class="btn-primary btn-raise-full action-btn"
+                title="Klick = Raise | 1 Sekunde halten = All-In">
+                <span class="raise-hold-bar" id="raise-hold-bar"></span>
+                <span class="raise-btn-label" id="raise-btn-label">Raise [R]</span>
+              </button>
+            </div>
+
+            <div class="control-raise-b4" id="raise-control-panel">
+              <div class="raise-left-col">
+                <div class="raise-top-bar">
+                  <!-- 5er-Stepper: [--] [-] [Input] [+] [++] -->
+                  <div class="jog-stepper-5" role="group" aria-label="Einsatz schrittweise anpassen">
+                    <button type="button" class="step-btn step-5" data-step="-5" title="-5">− −</button>
+                    <button type="button" class="step-btn step-1" data-step="-1" title="-1">−</button>
+                    <input type="number" id="input-raise-to" class="bet-inp" min="20" max="1000" value="20"
+                      aria-label="Raise auf" />
+                    <button type="button" class="step-btn step-1" data-step="1" title="+1">+</button>
+                    <button type="button" class="step-btn step-5" data-step="5" title="+5">+ +</button>
+                  </div>
+
+                  <!-- Log / Lin Switch rechts oben -->
+                  <label class="switch-pill"
+                    title="Wechselt Slider & Mausrad zwischen Logarithmisch (2.4) und Linear (1.0)">
+                    <input type="checkbox" id="toggle-scale-mode" checked />
+                    <span class="switch-slider"></span>
+                    <span class="switch-label" id="scale-mode-label">Log</span>
+                  </label>
+                </div>
+
+                <!-- Größere Fixed Bets unten drunter -->
+                <div class="fixed-bets-group">
+                  <div class="fixed-bets-label" id="fixed-bets-label">Fast-Sizes</div>
+                  <div class="fixed-bets-row" id="fixed-bets-row">
+                    <button type="button" class="fixed-bet-btn" data-fixed="30">30</button>
+                    <button type="button" class="fixed-bet-btn" data-fixed="40">40</button>
+                    <button type="button" class="fixed-bet-btn" data-fixed="70">70</button>
+                    <button type="button" class="fixed-bet-btn" data-fixed="105">105</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rechts daneben: Slider + All-In-Tag rechts auf Marker-Höhe -->
+              <div class="raise-right-slider-col">
+                <div class="vertical-wheel-wrapper" title="Mausrad drehen (Shift = ±1) oder Marker klicken">
+                  <div id="bet-track" class="bet-track">
+                    <div id="bet-track-fill" class="bet-track-fill" style="height: 0%;"></div>
+                    <div id="bet-track-thumb" class="bet-track-thumb" style="bottom: 0%;"></div>
+                  </div>
+
+                  <div class="slider-markers-col">
+                    <button type="button" id="btn-slider-allin" class="marker-btn marker-allin-tag">All-In
+                      (1000)</button>
+                    <div id="dynamic-markers" class="dynamic-markers"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-shortcuts-c4">
+              <div class="shortcut-row"><span>Fold</span><strong>[F]</strong></div>
+              <div class="shortcut-row"><span>Check / Call</span><strong>[C]</strong></div>
+              <div class="shortcut-row"><span>Bet / Raise (1s = All-In)</span><strong>[R]</strong></div>
+              <div class="shortcut-row"><span>Raise Amount (Slider)</span><strong>[Mausrad]</strong></div>
+              <div class="shortcut-row"><span>Tune (±1)</span><strong>[Shift + Mausrad]</strong></div>
+              <div class="shortcut-row"><span>Rückgängig</span><strong>[Strg+Z]</strong></div>
+              <div class="shortcut-row"><span>Austeilen</span><strong>[␣]</strong></div>
+            </div>
+          </div>
+          <!-- AKTIVE STUD-HAND (Variante B: Numpad + Vertikaler Limit-Pegel & Cap-Säule) -->
+          <div id="panel-active-hand-stud" class="stud-hand-deck hidden">
+            <!-- Links: Ursprüngliche Control-Actions mit btn-act-stud-x IDs -->
+            <div class="control-actions">
+              <div class="actions-top">
+                <button id="btn-act-stud-fold" type="button" class="btn-danger action-btn">Fold [F]</button>
+                <button id="btn-act-stud-call" type="button" class="btn-blue action-btn">Call [C]</button>
+              </div>
+              <button id="btn-act-stud-raise" type="button" class="btn-primary action-btn btn-raise-full">
+                <span id="raise-stud-hold-bar" class="raise-hold-bar"></span>
+                <span id="raise-stud-btn-label" class="raise-btn-label">Complete 30 [R]</span>
+              </button>
+            </div>
+
+            <!-- Mitte: Dynamisches Sitz-Numpad + Variante B (Limit-Pegel & Cap-Säule) -->
+            <div class="stud-middle-split">
+              <!-- Sitz-Auswahl Numpad (2: 1x2, 3: 1x3, 4: 2x2, 5-6: 2x3, 7-9: 3x3) -->
+              <div class="stud-numpad-card">
+                <div class="stud-card-head">
+                  <span id="stud-numpad-title">BRING-IN WÄHLEN</span>
+                  <span id="stud-numpad-hint" class="stud-pill-muted">[1–9] / [Tab]</span>
+                </div>
+                <div id="stud-seat-numpad" class="stud-numpad-grid" data-count="6"></div>
+              </div>
+
+              <!-- Variante B: Vertikaler Limit-Pegel & 4-Bet Cap-Säule -->
+              <div class="stud-pegel-card">
+                <div class="stud-pegel-col">
+                  <div class="stud-card-head">
+                    <span id="stud-variant-short">STUD · 3RD</span>
+                    <span id="stud-bet-tier-badge" class="stud-pill-emerald">SMALL BET</span>
+                  </div>
+                  <div class="stud-pegel-body">
+                    <div class="pegel-bar-wrap">
+                      <div class="pegel-track">
+                        <div id="stud-pegel-fill" class="pegel-fill" style="height: 55%;"></div>
+                      </div>
+                    </div>
+                    <div class="pegel-levels">
+                      <div id="pegel-lvl-big" class="pegel-row" data-tier="big">
+                        <span class="pegel-dot"></span>
+                        <span class="pegel-name">Big Bet (5.–7.)</span>
+                        <strong id="pegel-val-big" class="pegel-val">60</strong>
+                      </div>
+                      <div id="pegel-lvl-small" class="pegel-row active" data-tier="small">
+                        <span class="pegel-dot"></span>
+                        <span class="pegel-name">Small Bet (3.–4.)</span>
+                        <strong id="pegel-val-small" class="pegel-val">30</strong>
+                      </div>
+                      <div id="pegel-lvl-bi" class="pegel-row" data-tier="bi">
+                        <span class="pegel-dot"></span>
+                        <span class="pegel-name">Bring-In</span>
+                        <strong id="pegel-val-bi" class="pegel-val">10</strong>
+                      </div>
+                      <div id="pegel-lvl-ante" class="pegel-row" data-tier="ante">
+                        <span class="pegel-dot"></span>
+                        <span class="pegel-name">Ante (Alle)</span>
+                        <strong id="pegel-val-ante" class="pegel-val">5</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vertikale 4-Bet Cap-Säule -->
+                <div class="stud-cap-col">
+                  <span class="stud-cap-title">CAP</span>
+                  <div id="stud-cap-segments" class="stud-cap-segments">
+                    <div class="cap-seg" data-level="4" title="4-Bet (Cap)">4</div>
+                    <div class="cap-seg" data-level="3" title="3-Bet">3</div>
+                    <div class="cap-seg" data-level="2" title="Raise / 2-Bet">2</div>
+                    <div class="cap-seg active" data-level="1" title="Bring-In / Bet">1</div>
+                  </div>
+                  <span id="stud-cap-label" class="stud-cap-foot">1/4</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rechts: Hotkeys -->
+            <div class="control-shortcuts-c4">
+              <div class="shortcut-row"><span>Sitz / Bring-In</span><kbd id="stud-hotkey-range">1–6 / Tab</kbd></div>
+              <div class="shortcut-row"><span>Fold</span><kbd>F</kbd></div>
+              <div class="shortcut-row"><span>Check / Call</span><kbd>C</kbd></div>
+              <div class="shortcut-row"><span>Complete / Bet</span><kbd>R</kbd></div>
+              <div class="shortcut-row"><span>All-In (Hold)</span><kbd>R (1s)</kbd></div>
+              <div class="shortcut-row"><span>Austeilen</span><kbd>␣</kbd></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ZELLE 4 (Unten Rechts): REBUY ETC. -->
+        <div class="card sidebar-actions-card cell-controls-right" style="margin-bottom:0;">
+          <div class="btn-row-2">
+            <button type="button" id="btn-undo-last" class="btn-outline">Undo [Strg+Z]</button>
+            <button type="button" id="btn-open-rebuy" class="btn-outline">Rebuy</button>
+          </div>
+          <div class="btn-row-2">
+            <button type="button" id="btn-finish-session" class="btn-danger">Session beenden</button>
+            <button type="button" id="btn-toggle-theme" class="btn-outline">Tisch: Grün</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: AUSWERTUNG & STATISTIK -->
+    <section id="view-stats" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h3 id="stats-view-title">Gesamt-Auswertung über alle Sessions</h3>
+          <div class="stats-scope-dropdown" id="stats-scope-dropdown">
+            <button type="button" class="stats-scope-trigger" id="stats-scope-trigger" aria-haspopup="listbox"
+              aria-expanded="false" aria-label="Auswertungsbereich">
+              <span id="stats-scope-label">Alle Sessions (0)</span>
+              <span class="stats-scope-caret" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="stats-scope-menu hidden" id="stats-scope-menu" role="listbox" aria-multiselectable="true">
+              <div class="stats-scope-list" id="stats-scope-list"></div>
+              <div class="stats-scope-actions">
+                <button type="button" class="btn-sm btn-primary" id="btn-stats-scope-done">Fertig</button>
+                <div class="stats-scope-actions-right">
+                  <button type="button" class="btn-sm btn-outline" id="btn-stats-scope-clear">Leeren</button>
+                  <button type="button" class="btn-sm btn-outline" id="btn-stats-scope-all">Alle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box" style="margin-bottom:16px;">
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;font-weight:600;">
+            Kumulativer Netto-Verlauf über Hände
+          </div>
+          <svg id="equity-chart" class="line-chart" viewBox="0 0 900 240" preserveAspectRatio="none"></svg>
+          <div id="chart-legend" class="chart-legend"></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Spieler</th>
+              <th class="num">Sessions</th>
+              <th class="num">Hände</th>
+              <th class="num">VPIP</th>
+              <th class="num">3-Bet</th>
+              <th class="num">Saw Flop</th>
+              <th class="num">Showdown</th>
+              <th class="num">Netto</th>
+            </tr>
+          </thead>
+          <tbody id="stats-players-body"></tbody>
+        </table>
+      </div>
+
+      <!-- NEUE CARD: HEAD-TO-HEAD MATCHUP -->
+      <div id="stats-h2h-card" class="card">
+        <div class="card-header">
+          <div>
+            <h3>Head-to-Head Matchup<span class="card-sub"> (Zeile gegen Spalte · Klick auf Matrix-Zelle wählt das
+                Duell)</span></h3>
+          </div>
+        </div>
+
+        <div id="stats-h2h-content"></div>
+      </div>
+
+      <!-- NEUE CARD: REKORDE (TOP 5 GRÖSSTE POTS / WINS / VERLUSTE) -->
+      <div id="stats-highlights-card" class="card">
+        <div class="highlights-3-grid">
+          <div class="mini-card">
+            <div class="mini-card-head">
+              <span>Größte Pots</span>
+              <span class="card-sub">Top 5</span>
+            </div>
+            <ul id="top-pots-list" class="mini-list"></ul>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-card-head">
+              <span>Größte Wins</span>
+              <span class="card-sub">Top 5</span>
+            </div>
+            <ul id="top-wins-list" class="mini-list"></ul>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-card-head">
+              <span>Größte Verluste</span>
+              <span class="card-sub">Top 5</span>
+            </div>
+            <ul id="top-losses-list" class="mini-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="session-hands-history-box" class="card hidden">
+        <div class="card-header">
+          <h4>Hand-Verlauf der Session</h4>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Hand</th>
+              <th>Uhrzeit</th>
+              <th class="num">Pot</th>
+              <th>Gewinner</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="session-hands-history-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODAL: SHOWDOWN -->
+    <div id="modal-showdown" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="card-header">
+          <h3>Showdown – Pot-Gewinner festlegen</h3>
+        </div>
+        <div id="showdown-pots-container"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" id="btn-confirm-showdown" class="btn-primary">Gewinner bestätigen & Hand
+            speichern</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: REBUY / ADD-ON / LATE ENTRY -->
+    <div id="modal-rebuy" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="card-header">
+          <h3>Rebuy / Korrektur & Nachzügler</h3>
+          <button type="button" id="btn-close-rebuy" class="btn-sm btn-outline">Schließen</button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="rebuy-player-select">Spieler</label>
+            <select id="rebuy-player-select"></select>
+          </div>
+          <div class="field">
+            <label for="rebuy-amount">Betrag (+ Rebuy / - Entnahme)</label>
+            <input type="number" id="rebuy-amount" value="500" />
+          </div>
+          <div>
+            <button type="button" id="btn-apply-rebuy" class="btn-primary">Buchen</button>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+
+        <div class="form-row">
+          <div class="field">
+            <label for="late-player-name">Neuen Spieler an den Tisch setzen</label>
+            <input type="text" id="late-player-name" list="known-players-list" placeholder="Name..." />
+          </div>
+          <div class="field" style="max-width:130px;">
+            <label for="late-player-stack">Start-Stack</label>
+            <input type="number" id="late-player-stack" value="1000" min="1" />
+          </div>
+          <div>
+            <button type="button" id="btn-add-late-player" class="btn-blue">+ Platz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MODAL: EDIT BB -->
+    <div id="modal-edit-stakes" class="modal-backdrop hidden">
+      <div class="modal" style="max-width: 420px;">
+        <div class="card-header">
+          <h3>Blinds & Ante anpassen</h3>
+          <button type="button" id="btn-close-stakes" class="btn-sm btn-outline">Schließen</button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="edit-stakes-sb" id="label-edit-stakes-sb">Small Blind (SB)</label>
+            <input type="number" id="edit-stakes-sb" min="1" value="5" />
+          </div>
+          <div class="field">
+            <label for="edit-stakes-bb" id="label-edit-stakes-bb">Big Blind (BB)</label>
+            <input type="number" id="edit-stakes-bb" min="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="edit-stakes-ante">Ante (optional)</label>
+            <input type="number" id="edit-stakes-ante" min="0" value="0" />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;" id="stakes-quick-presets">
+          <button type="button" class="btn-sm btn-outline" data-preset-sb="5" data-preset-bb="10">5 / 10</button>
+          <button type="button" class="btn-sm btn-outline" data-preset-sb="10" data-preset-bb="20">10 / 20</button>
+          <button type="button" class="btn-sm btn-outline" data-preset-sb="25" data-preset-bb="50">25 / 50</button>
+          <button type="button" class="btn-sm btn-outline" data-preset-sb="50" data-preset-bb="100">50 / 100</button>
+          <button type="button" class="btn-sm btn-outline" data-double-stakes="true">Verdoppeln (2×)</button>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" id="btn-cancel-stakes" class="btn-outline">Abbrechen</button>
+          <button type="button" id="btn-save-stakes" class="btn-primary">Übernehmen</button>
+        </div>
+      </div>
+    </div>
+    <!-- MODAL: SESSION BEENDEN -->
+    <div id="modal-finish" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="card-header">
+          <h3>Session beenden & Endstände prüfen</h3>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+          Abweichungen zwischen getracktem Stack und tatsächlichem Endbestand werden als Korrekturbuchung verbucht.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Spieler</th>
+              <th class="num">Getrackt</th>
+              <th class="num">Tatsächlich</th>
+              <th class="num">Diff</th>
+            </tr>
+          </thead>
+          <tbody id="finish-audit-body"></tbody>
+        </table>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" id="btn-cancel-finish" class="btn-outline">Abbrechen</button>
+          <button type="button" id="btn-confirm-finish" class="btn-danger">Session endgültig beenden</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: BACKUP / IMPORT -->
+<div id="modal-backup" class="modal-backdrop hidden">
+  <div class="modal modal-backup">
+    <div class="card-header">
+      <div class="backup-header-text">
+        <h3>Datensicherung & Smart-Merge Import</h3>
+        <p class="backup-subtitle">Alle Sessions oder gezielt eine einzelne Runde als JSON sichern und sicher zusammenführen.</p>
+      </div>
+      <button type="button" id="btn-close-backup" class="btn-sm btn-outline">Schließen</button>
+    </div>
+
+    <div class="backup-status-bar">
+      <div class="backup-status-left">
+        <span class="backup-status-dot" id="backup-status-dot" aria-hidden="true"></span>
+        <span>Letzter Export: <strong id="last-export-label">Noch nie</strong></span>
+      </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="backup-section">
+      <div class="backup-section-head">
+        <span class="backup-icon backup-icon-export" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </span>
+        <div>
+          <div class="backup-section-title">Backup exportieren</div>
+          <div class="backup-section-desc">Vollständiges JSON-Backup oder einzelne Session</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="export-session-select">Export-Umfang</label>
+        <select id="export-session-select">
+          <option value="all">Alle Sessions (Vollbackup)</option>
+        </select>
+      </div>
+
+      <div class="backup-export-footer">
+        <span id="export-scope-hint" class="backup-scope-hint">Exportiert alle gespeicherten Sessions und Spieler.</span>
+        <button type="button" id="btn-download-export" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="export-btn-label">JSON-Backup herunterladen</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- IMPORT -->
+    <div class="backup-section">
+      <div class="backup-section-head">
+        <span class="backup-icon backup-icon-import" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </span>
+        <div>
+          <div class="backup-section-title">Backup importieren</div>
+          <div class="backup-section-desc">Smart-Merge mit automatischer Chip-Validierung</div>
+        </div>
+      </div>
+
+      <label for="input-import-file" class="backup-dropzone" id="backup-dropzone">
+        <input type="file" id="input-import-file" class="backup-file-input" accept="application/json,.json" />
+        <span class="backup-dropzone-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <polyline points="9 15 12 12 15 15" />
+            <line x1="12" y1="12" x2="12" y2="18" />
+          </svg>
+        </span>
+        <span class="backup-dropzone-title">JSON-Datei auswählen oder hierher ziehen</span>
+        <span class="backup-dropzone-sub">Unterstützt PokerTrackerDesktop Backups (.json)</span>
+        <span class="backup-file-pill" id="import-file-name">Keine Datei gewählt</span>
+      </label>
+
+      <div id="import-report-box" class="hand-log backup-report hidden"></div>
+    </div>
+  </div>
+</div>
+
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
